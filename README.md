@@ -28,7 +28,7 @@
 
   
 ## スクリプト概要
-
+<pre>
 Scripts/
 ├── Character/
 │   ├── CharacterBase.cs         # プレイヤー・敵共通の基底クラス（移動・重力・被弾・ノックバックなど）
@@ -65,4 +65,4 @@ Scripts/
 ├── GroundController.cs           # 地面接地判定
 ├── HitController.cs              # 衝突判定処理（Sphere/Box判定など）
 └── PauseMenu.cs                  # 一時停止メニュー管理
-
+</pre>
