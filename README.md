@@ -28,41 +28,41 @@
 
   
 ## スクリプト概要
+
 Scripts/
 ├── Character/
-│   ├── CharacterBase.cs         # プレイヤー・敵共通の基底クラス
+│   ├── CharacterBase.cs         # プレイヤー・敵共通の基底クラス（移動・重力・被弾・ノックバックなど）
 │   │
 │   ├── Player/
-│   │   ├── PlayerCharacter.cs   # プレイヤーの移動・攻撃・ゲージ操作
-│   │   └── AttackController.cs  # プレイヤーの攻撃の種類管理・切替
+│   │   ├── PlayerCharacter.cs   # プレイヤー操作・移動・攻撃・ゲージ管理
+│   │   └── AttackController.cs  # 攻撃の種類管理・切替
 │   │
 │   └── Enemy/
-│       ├── EnemyCharacter.cs    # 敵共通の基底クラス
-│       ├── Enemy_Mover.cs       # 凡庸型エネミーの行動処理
+│       ├── EnemyCharacter.cs    # 敵共通の基底クラス（HP・移動・被弾処理）
+│       ├── Enemy_Mover.cs       # 凡庸型エネミーの行動パターン
 │       └── EnemyDashAttacker.cs # 突進型エネミーの独自AI
 │
 ├── Manager/
-│   ├── CollisionManager.cs       #キャラクター・攻撃・吸引オブジェクトの衝突管理
-│   ├── GaugeManager.cs           # 吸収ゲージ・HPゲージの管理
-│   ├── ManagersRoot.cs           # マネージャー群のルート管理
-│   ├── SceneLoadManager.cs       # 画面遷移
-│   ├── UIManager.cs              # UI管理（表示切替など）
+│   ├── CollisionManager.cs       # キャラクター・攻撃・吸引オブジェクトの衝突管理
+│   ├── GaugeManager.cs           # HPゲージ・吸収ゲージ管理
+│   ├── ManagersRoot.cs           # 全マネージャーの統括（シングルトン管理）
+│   ├── SceneLoadManager.cs       # 画面遷移管理
+│   ├── UIManager.cs              # UI表示・切替管理
 │   └── WaveManager.cs            # 敵ウェーブ生成管理
-│ 
+│
 ├── Object/
-│   ├── AttackEnergyBall.cs    # エナジーボール攻撃
-│   ├── AttackObjectBase.cs    # 攻撃オブジェクト共通基底
-│   ├── BlackHole.cs           # ブラックホール吸引・ゲージ上昇処理
-│   ├── RotatingSword.cs       # 回転剣オブジェクト
-│   ├── SuctionEnergyObject.cs # プレイヤーが吸収できるエネルギーオブジェクト
-│   └── SuctionObjectBase.cs   # 吸引オブジェクト共通基底
-│ 
-│ 
-├── AttackUi.cs                # 攻撃UI関連
-├── ChangeUIToParallelogram.cs # UI形状変換用
-├── ColliderVisualizer.cs      # 当たり判定可視化
-├── FollowCamera.cs            # カメラ追従
-├── GroundController.cs        # 地面接地判定
-├── HitController.cs           # 衝突判定処理
-└── PauseMenu.cs               # 一時停止メニュー管理
+│   ├── AttackEnergyBall.cs       # エナジーボール攻撃処理
+│   ├── AttackObjectBase.cs       # 攻撃オブジェクト共通基底クラス
+│   ├── BlackHole.cs              # ブラックホール吸引・ゲージ上昇処理
+│   ├── RotatingSword.cs          # 回転剣オブジェクト
+│   ├── SuctionEnergyObject.cs    # プレイヤーが吸収できるエネルギーオブジェクト
+│   └── SuctionObjectBase.cs      # 吸引オブジェクト共通基底
+│
+├── AttackUi.cs                   # 攻撃UI表示関連
+├── ChangeUIToParallelogram.cs    # UI形状変換処理
+├── ColliderVisualizer.cs         # 当たり判定可視化
+├── FollowCamera.cs               # カメラ追従処理
+├── GroundController.cs           # 地面接地判定
+├── HitController.cs              # 衝突判定処理（Sphere/Box判定など）
+└── PauseMenu.cs                  # 一時停止メニュー管理
 
